@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas de HelpDesk - Trabalho Avaliativo 1</title>
+    <style>
+        :root {
+            --soft-blue: #3498db;
+            --hard-grey: #2c3e50;
+            --danger: #e74c3c;
+            --success: #27ae60;
+            --warning: #f1c40f;
+            --bg: #f0f2f5;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 1200px; margin: auto; }
+        
+        header { text-align: center; padding: 30px; background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        h1 { margin: 0; color: var(--hard-grey); }
+        
+        .system-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 40px; }
+
+        .card { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); border-top: 6px solid; }
+        .software-card { border-color: var(--soft-blue); }
+        .hardware-card { border-color: var(--hard-grey); }
+
+        h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 0; }
+        
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 6px; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .btn-soft { background: var(--soft-blue); }
+        .btn-hard { background: var(--hard-grey); }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        .info-section { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 40px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #f8f9fa; padding: 15px; text-align: left; border-bottom: 2px solid #dee2e6; }
+        td { padding: 15px; border-bottom: 1px solid #eee; }
+
+        .badge { padding: 5px 10px; border-radius: 20px; color: white; font-size: 12px; font-weight: bold; }
+        .bg-critico { background: var(--danger); }
+        .bg-alto { background: #e67e22; }
+        .bg-normal { background: var(--soft-blue); }
+
+        .alert-box { background: #fff3cd; border-left: 5px solid var(--warning); padding: 15px; margin-top: 20px; border-radius: 4px; }
+
+        /* Estilização do Rodapé */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--hard-grey);
+            color: #ecf0f1;
+            border-radius: 12px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+        footer b { color: var(--soft-blue); }
+        footer hr { width: 50px; border: 1px solid #555; margin: 15px auto; }
+
+        @media (max-width: 850px) { .system-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Gestão de Informação: HelpDesk</h1>
+        <p>Análise de Canais, Escalonamento e SLA para Software e Hardware</p>
+    </header>
+
+    <div class="system-grid">
+        <div class="card software-card">
+            <h2>💻 Suporte de Sistemas</h2>
+            <p><small>Foco: Bugs, Licenças e Usabilidade</small></p>
+            <div class="form-group">
+                <label>Módulo Afetado</label>
+                <select>
+                    <option>Financeiro / NFe</option>
+                    <option>Estoque / Compras</option>
+                    <option>Relatórios Gerenciais</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Versão do Software</label>
+                <input type="text" placeholder="Ex: v5.2.0">
+            </div>
+            <div class="form-group">
+                <label>Canal Inicial</label>
+                <select>
+                    <option>Sistema (Ticket Web)</option>
+                    <option>E-mail (Suporte)</option>
+                    <option>Telefone (Urgente)</option>
+                </select>
+            </div>
+            <button class="btn btn-soft" onclick="alert('Ticket enviado para triagem de Software!')">Abrir Chamado Técnico</button>
+        </div>
+
+        <div class="card hardware-card">
+            <h2>🔌 Assistência de TI & Redes</h2>
+            <p><small>Foco: Equipamentos e Conectividade</small></p>
+            <div class="form-group">
+                <label>Patrimônio / Equipamento</label>
+                <input type="text" placeholder="Ex: TAG-9982 ou Serial">
+            </div>
+            <div class="form-group">
+                <label>Localização (Sala/Setor)</label>
+                <input type="text" placeholder="Ex: Recepção - Bloco A">
+            </div>
+            <div class="form-group">
+                <label>Tipo de Problema</label>
+                <select>
+                    <option>Sem Internet / Wi-Fi</option>
+                    <option>PC não liga / Lentidão</option>
+                    <option>Impressora não comunica</option>
+                </select>
+            </div>
+            <button class="btn btn-hard" onclick="alert('Ordem de Serviço de Hardware gerada!')">Solicitar Visita Técnica</button>
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h2>Regras de Negócio e Escalonamento</h2>
+        <p>Se o problema não for resolvido no canal inicial, o sistema segue o seguinte protocolo:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Severidade</th>
+                    <th>Canais Utilizados</th>
+                    <th>Fluxo de Exceção (Se não resolver?)</th>
+                    <th>Tempo de Solução</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge bg-critico">Crítica</span></td>
+                    <td>Telefone / Sistema</td>
+                    <td>Escalona para Diretor Técnico em 15min</td>
+                    <td>2 a 4 horas</td>
+                </tr>
+                <tr>
+                    <td><span class="badge bg-alto">Alta</span></td>
+                    <td>Sistema / E-mail</td>
+                    <td>Visita Presencial ou Acesso Remoto N2</td>
+                    <td>8 horas</td>
+                </tr>
+                <tr>
+                    <td><span class="badge bg-normal">Normal</span></td>
+                    <td>E-mail / Portal</td>
+                    <td>Base de Conhecimento / Tutorial</td>
+                    <td>24 a 48 horas</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="alert-box">
+            <strong>💡 Inteligência do Sistema:</strong> 
+            Caso o chamado atinja 50% do tempo de solução sem interação humana, o sistema altera o status para 
+            <strong>"Urgente - Transbordamento"</strong> e notifica o supervisor via WhatsApp/Dashboard.
+        </div>
+    </div>
+
+    <footer>
+        <p>Trabalho desenvolvido por: <b>Alessandro Martins Monteiro Sá - 2026</b></p>
+        <hr>
+        <p>Objetivo: Obtenção de nota na Unidade Curricular:<br>
+        <b>ATENDIMENTO E SUPORTE AO USUÁRIO</b></p>
+        <p>Instituto Federal de Educação, Ciência e Tecnologia do Sudeste de Minas Gerais (IF Sudeste MG)</p>
+    </footer>
+</div>
+
+</body>
+</html>
